@@ -8,7 +8,7 @@ A small responsive personal task list. Tasks persist in browser localStorage.
 python3 -m http.server 8080
 ```
 
-Open http://localhost:80.
+Open http://localhost:8080.
 
 ## Container
 
