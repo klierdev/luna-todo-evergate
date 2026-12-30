@@ -51,6 +51,8 @@
     .compose .plus { color: var(--lime); font-size: 22px; line-height: 1; }
     .compose input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); padding: 8px 0; }
     input::placeholder { color: #7e8d99; }
+    .kind-select { max-width: 116px; border: 1px solid var(--line); border-radius: 7px; padding: 8px 9px; background: #1d2b3a; color: var(--muted); cursor: pointer; }
+    .kind-select:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
     .add-button { border: 0; border-radius: 7px; padding: 9px 14px; background: var(--lime); color: #19231b; font-weight: 650; cursor: pointer; }
     .add-button:hover { background: #e2f783; }
     .section-head { margin: 38px 0 11px; display: flex; align-items: baseline; justify-content: space-between; }
@@ -116,6 +118,10 @@
         <span class="plus" aria-hidden="true">+</span>
         <label for="task-input" class="sr-only" style="position:absolute;left:-10000px">Add a task</label>
         <input id="task-input" name="task" placeholder="What would you like to get done?" maxlength="140" autocomplete="off" required>
+        <label for="task-kind" style="position:absolute;left:-10000px">Task context</label>
+        <select class="kind-select" id="task-kind" aria-label="Task context">
+          <option>Today</option><option>Work</option><option>Home</option><option>For me</option>
+        </select>
         <button class="add-button" type="submit">Add task</button>
       </form>
       <div class="section-head"><h2 id="list-title">On your mind</h2><span id="remaining-label"></span></div>
@@ -179,7 +185,7 @@
   $('task-form').addEventListener('submit', event => {
     event.preventDefault(); const input = $('task-input'); const title = input.value.trim();
     if (!title) return;
-    tasks.unshift({ id: crypto.randomUUID(), title, done: false, kind: 'Today' });
+    tasks.unshift({ id: crypto.randomUUID(), title, done: false, kind: $('task-kind').value });
     input.value = ''; save(); render(); input.focus();
   });
   document.querySelectorAll('.nav button').forEach(button => button.addEventListener('click', () => {
